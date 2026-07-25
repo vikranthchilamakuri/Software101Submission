@@ -4,33 +4,35 @@
 
 package frc.robot.subsystems.arm;
 
+
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
-import com.ctre.phoenix6.controls.PositionVoltage;
+import com.ctre.phoenix6.controls.VelocityVoltage;
 import com.ctre.phoenix6.hardware.TalonFX;
 
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 
 public class WheelSubsystem extends SubsystemBase {
   /** Creates a new ArmSubsystem. */
-  private final TalonFX spindexerMotor =
-    new TalonFX(0);
-  private final PositionVoltage request =
-    new PositionVoltage(0);
+  public final static TalonFX spindexerMotor =
+    new TalonFX(43);
+  private final VelocityVoltage request =
+    new VelocityVoltage(0);
+  
+  
   public WheelSubsystem() {
-    
     var cfg = new TalonFXConfiguration();
       cfg.Slot0.kV = WheelConstants.kV;
       cfg.Slot0.kS = WheelConstants.kS;
-      cfg.CurrentLimits.StatorCurrentLimitEnable = true;
       cfg.CurrentLimits.StatorCurrentLimit = 70;
       cfg.CurrentLimits.StatorCurrentLimitEnable = true;
       cfg.CurrentLimits.SupplyCurrentLimit = 50;
+      cfg.CurrentLimits.SupplyCurrentLimitEnable = true;
       spindexerMotor.getConfigurator().apply(cfg);
   }
 
-  public void goToPosition(double rotations) {
+  public void setVelocity(double velocity) {
     spindexerMotor.setControl(
-      request.withPosition(rotations));
+      request.withVelocity(velocity));
 
 
   }
