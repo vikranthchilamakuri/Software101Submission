@@ -6,12 +6,10 @@ package frc.robot.subsystems.arm;
 
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 
-public class ArmConstants extends SubsystemBase {
+public class WheelConstants{
   /** Creates a new ArmConstants. */
-  public ArmConstants() {}
+  public double Constants = 0;
+  public final static double kV = 0.152;
+  public final static double kS = 0.32;
 
-  @Override
-  public void periodic() {
-    // This method will be called once per scheduler run
-  }
 }
