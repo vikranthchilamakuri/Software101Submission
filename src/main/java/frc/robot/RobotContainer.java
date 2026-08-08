@@ -5,6 +5,7 @@
 package frc.robot;
 
 import frc.robot.Constants.OperatorConstants;
+import frc.robot.subsystems.arm.TeleopCommands;
 import frc.robot.subsystems.arm.WheelSubsystem;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
@@ -21,6 +22,8 @@ public class RobotContainer {
 
 
   // Replace with CommandPS4Controller or CommandJoystick if needed
+  private final TeleopCommands teleopCommands =
+  new TeleopCommands(null);
   private final WheelSubsystem wheel =
     new WheelSubsystem();
   private final CommandXboxController m_driverController =
@@ -52,6 +55,8 @@ public class RobotContainer {
   
    private void configureBindings() {
     m_driverController.a().onTrue(wheel.runOnce(() -> wheel.setVelocity(20))).onFalse(wheel.runOnce(() -> wheel.setVelocity(0)));
+    m_driverController.b().onTrue(teleopCommands.setBenchmarkVelocity()).onFalse(wheel.runOnce(() -> wheel.setVelocity(0)));
+    m_driverController.x().onTrue(teleopCommands.racePrintAndVelocity()).onFalse(wheel.runOnce(() -> wheel.setVelocity(0)));
     // Schedule `ExampleCommand` when `exampleCondition` changes to `true`
 
     
