@@ -21,17 +21,20 @@ public Command setBenchmarkVelocity() {
 
         });
     }
-
+    
+public Command setVelocityAndWait() {
+    return Commands.runOnce(() -> {
+    wheel.setVelocity(20);
+    Commands.waitSeconds(3);
+    });
+}
 
 public Command racePrintAndVelocity() {
-    return Commands.runOnce(
-        () -> {
-
-        wheel.setVelocity(20);
-        Commands.waitSeconds(1.0);
-        wheel.setVelocity(0);
-        Commands.race(Commands.print("Velocity set to 20 for 1 second"));
-        });
+    return Commands.race
+        (
+        Commands.runOnce(() -> {setVelocityAndWait();}),
+        Commands.run(() -> Commands.print("Velocity set to 20 for 1 second")
+        ).finallyDo(() -> wheel.setVelocity(0)));
     }
 
 }
